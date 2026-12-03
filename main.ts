@@ -20,6 +20,9 @@ function validateLine(line: string): void {
   if (line.trim().length === 0) {
     throw new Error("entry line must not be whitespace only");
   }
+  if (line !== line.trim()) {
+    throw new Error("entry line must not have leading or trailing whitespace");
+  }
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error("entry line must be exactly one line (no newline)");
   }
